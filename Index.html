@@ -1,1 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Race Car Game</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: #333;
+  }
 
+  #gameArea {
+    width: 100vw;
+    height: 100vh;
+    background: #222;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .car {
+    width: 50px;
+    height: 100px;
+    background: red;
+    position: absolute;
+    bottom: 50px;
+    left: calc(50% - 25px);
+    border-radius: 10px;
+  }
+
+  .line {
+    width: 10px;
+    height: 80px;
+    background: white;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+</style>
+</head>
+<body>
+
+<div id="gameArea">
+  <div class="car" id="car"></div>
+</div>
+
+<script>
+const car = document.getElementById('car');
+let carLeft = window.innerWidth / 2 - 25;
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft' && carLeft > 0) {
+    carLeft -= 15;
+  } else if (e.key === 'ArrowRight' && carLeft < window.innerWidth - 50) {
+    carLeft += 15;
+  }
+  car.style.left = carLeft + 'px';
+});
+
+// Road animation
+const gameArea = document.getElementById('gameArea');
+let lines = [];
+for (let i = 0; i < 5; i++) {
+  let line = document.createElement('div');
+  line.classList.add('line');
+  line.style.top = i * 200 + 'px';
+  gameArea.appendChild(line);
+  lines.push(line);
+}
+
+function animateLines() {
+  for (let line of lines) {
+    line.style.top = (parseInt(line.style.top) + 5) + 'px';
+    if (parseInt(line.style.top) > window.innerHeight) {
+      line.style.top = '-100px';
+    }
+  }
+  requestAnimationFrame(animateLines);
+}
+
+animateLines();
+</script>
+</body>
+</html>
